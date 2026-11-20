@@ -1,0 +1,656 @@
+/* ==========================================================================
+   CONFIGURACIÓN GENERAL (Edita aquí cuando quieras)
+   ========================================================================== */
+const CONFIG = {
+  // Déjalo vacío ("") mientras no tengas nombre definido, o escríbelo aquí cuando lo decidas
+  nombreTienda: "",
+  // Número de WhatsApp internacional sin símbolos (04244702916 -> 584244702916)
+  whatsappNumero: "584244702916",
+  // Tiempo de la pantalla de bienvenida en milisegundos (5000 = 5 segundos)
+  tiempoBienvenidaMs: 5000,
+  // Tasa de respaldo por si el navegador no logra consultar la API en ese instante
+  tasaRespaldoBs: 52.00
+};
+
+/* ==========================================================================
+   CATÁLOGO: 4 CARTERAS + 6 JOYERÍA
+   Para cada artículo, agrega en "imagenes" todas las fotos de la rotación entera.
+   ========================================================================== */
+const CATALOGO = [
+  // --- 4 CARTERAS ---
+  {
+    id: "cartera-1",
+    categoria: "cartera",
+    categoriaLabel: "Cartera",
+    nombre: "Cartera Modelo 01",
+    precio: 28.00,
+    descripcion: "Cartera de acabado estructurado, ideal para llevar lo esencial con estilo en salidas de día o de noche.",
+    detalles: [
+      "Material: Semicuero suave con herrajes metálicos",
+      "Incluye correa ajustable y cierre seguro",
+      "Disponibilidad: Entrega inmediata"
+    ],
+    imagenes: [
+      "img/cartera-1-a.jpg",
+      "img/cartera-1-b.jpg",
+      "img/cartera-1-c.jpg"
+    ]
+  },
+  {
+    id: "cartera-2",
+    categoria: "cartera",
+    categoriaLabel: "Cartera",
+    nombre: "Cartera Modelo 02",
+    precio: 32.00,
+    descripcion: "Diseño compacto con detalles perlados y compartimento interior forrado para mantener todo ordenado.",
+    detalles: [
+      "Material: Textura lisa de alta resistencia",
+      "Asa de mano + cadena desmontable",
+      "Disponibilidad: Entrega inmediata"
+    ],
+    imagenes: [
+      "img/cartera-2-a.jpg",
+      "img/cartera-2-b.jpg",
+      "img/cartera-2-c.jpg"
+    ]
+  },
+  {
+    id: "cartera-3",
+    categoria: "cartera",
+    categoriaLabel: "Cartera",
+    nombre: "Cartera Modelo 03",
+    precio: 30.00,
+    descripcion: "Silueta versátil y ligera, pensada para combinar fácilmente con looks casuales o arreglados.",
+    detalles: [
+      "Material: Acabado satinado / mate",
+      "Bolsillo interno con cierre",
+      "Disponibilidad: Entrega inmediata"
+    ],
+    imagenes: [
+      "img/cartera-3-a.jpg",
+      "img/cartera-3-b.jpg",
+      "img/cartera-3-c.jpg"
+    ]
+  },
+  {
+    id: "cartera-4",
+    categoria: "cartera",
+    categoriaLabel: "Cartera",
+    nombre: "Cartera Modelo 04",
+    precio: 35.00,
+    descripcion: "Cartera de línea elegante con broche protagonista y excelente capacidad interna.",
+    detalles: [
+      "Material: Acabado premium con detalles brillantes",
+      "Uso al hombro o cruzada",
+      "Disponibilidad: Entrega inmediata"
+    ],
+    imagenes: [
+      "img/cartera-4-a.jpg",
+      "img/cartera-4-b.jpg",
+      "img/cartera-4-c.jpg"
+    ]
+  },
+
+  // --- 6 PIEZAS DE JOYERÍA ---
+  {
+    id: "joya-1",
+    categoria: "joyeria",
+    categoriaLabel: "Joyería",
+    nombre: "Pieza de Joyería 01",
+    precio: 14.00,
+    descripcion: "Diseño delicado con brillo sutil que ilumina el rostro y eleva cualquier atuendo diario.",
+    detalles: [
+      "Acabado: Baño dorado / plateado de alto brillo",
+      "Cierre cómodo y ligero",
+      "Disponibilidad: Entrega inmediata"
+    ],
+    imagenes: [
+      "img/joya-1-a.jpg",
+      "img/joya-1-b.jpg"
+    ]
+  },
+  {
+    id: "joya-2",
+    categoria: "joyeria",
+    categoriaLabel: "Joyería",
+    nombre: "Pieza de Joyería 02",
+    precio: 16.00,
+    descripcion: "Detalle minimalista con destellos finos, perfecta para usar sola o combinar en capas.",
+    detalles: [
+      "Acabado: Resistente al uso diario con cuidado básico",
+      "Largo ajustable",
+      "Disponibilidad: Entrega inmediata"
+    ],
+    imagenes: [
+      "img/joya-2-a.jpg",
+      "img/joya-2-b.jpg"
+    ]
+  },
+  {
+    id: "joya-3",
+    categoria: "joyeria",
+    categoriaLabel: "Joyería",
+    nombre: "Pieza de Joyería 03",
+    precio: 15.00,
+    descripcion: "Pieza protagonista de inspiración femenina con acabado pulido tipo espejo.",
+    detalles: [
+      "Acabado: Pulido brillante",
+      "Liviana y cómoda",
+      "Disponibilidad: Entrega inmediata"
+    ],
+    imagenes: [
+      "img/joya-3-a.jpg",
+      "img/joya-3-b.jpg"
+    ]
+  },
+  {
+    id: "joya-4",
+    categoria: "joyeria",
+    categoriaLabel: "Joyería",
+    nombre: "Pieza de Joyería 04",
+    precio: 18.00,
+    descripcion: "Acabado perlado y luminoso ideal para ocasiones especiales o regalar.",
+    detalles: [
+      "Acabado: Detalles perlados y metálicos",
+      "Broche seguro",
+      "Disponibilidad: Entrega inmediata"
+    ],
+    imagenes: [
+      "img/joya-4-a.jpg",
+      "img/joya-4-b.jpg"
+    ]
+  },
+  {
+    id: "joya-5",
+    categoria: "joyeria",
+    categoriaLabel: "Joyería",
+    nombre: "Pieza de Joyería 05",
+    precio: 12.00,
+    descripcion: "Diseño sutil y moderno para complementar tus carteras y accesorios favoritos.",
+    detalles: [
+      "Acabado: Brillo duradero",
+      "Talla estándar ajustable",
+      "Disponibilidad: Entrega inmediata"
+    ],
+    imagenes: [
+      "img/joya-5-a.jpg",
+      "img/joya-5-b.jpg"
+    ]
+  },
+  {
+    id: "joya-6",
+    categoria: "joyeria",
+    categoriaLabel: "Joyería",
+    nombre: "Pieza de Joyería 06",
+    precio: 20.00,
+    descripcion: "Set / pieza destacada con terminación fina y destello elegante.",
+    detalles: [
+      "Acabado: Selección especial",
+      "Presentación cuidada",
+      "Disponibilidad: Entrega inmediata"
+    ],
+    imagenes: [
+      "img/joya-6-a.jpg",
+      "img/joya-6-b.jpg"
+    ]
+  }
+];
+
+/* ==========================================================================
+   ESTADO DE LA APLICACIÓN
+   ========================================================================== */
+let carrito = JSON.parse(localStorage.getItem("seleccion_boutique_cart") || "[]");
+let productoActual = null;
+let imagenActualIndex = 0;
+let rotacionInterval = null;
+let tasaActualBs = CONFIG.tasaRespaldoBs;
+let itemsParaPago = [];
+
+/* ==========================================================================
+   1. PORTAL DE BIENVENIDA (5 SEGUNDOS AUTOMÁTICOS)
+   ========================================================================== */
+window.addEventListener("DOMContentLoaded", () => {
+  const welcomePortal = document.getElementById("welcome-portal");
+  const storeShell = document.getElementById("store-shell");
+
+  if (CONFIG.nombreTienda.trim() !== "") {
+    document.title = CONFIG.nombreTienda;
+    document.getElementById("btn-go-catalog").textContent = CONFIG.nombreTienda;
+  }
+
+  renderCatalogo("todos");
+  actualizarUICarrito();
+  obtenerTasaDiaria();
+
+  setTimeout(() => {
+    welcomePortal.classList.add("fade-out");
+    storeShell.classList.remove("hidden");
+    setTimeout(() => welcomePortal.remove(), 900);
+  }, CONFIG.tiempoBienvenidaMs);
+});
+
+/* ==========================================================================
+   2. VITRINA Y FILTROS
+   ========================================================================== */
+function renderCatalogo(filtro) {
+  const grid = document.getElementById("products-grid");
+  grid.innerHTML = "";
+
+  const lista = filtro === "todos"
+    ? CATALOGO
+    : CATALOGO.filter(item => item.categoria === filtro);
+
+  lista.forEach(item => {
+    const card = document.createElement("article");
+    card.className = "product-card";
+    card.innerHTML = `
+      <div class="product-thumb-wrap" data-id="${item.id}">
+        <img src="${item.imagenes[0]}" alt="${item.nombre}" loading="lazy" />
+      </div>
+      <div class="product-card-body">
+        <span class="card-cat">${item.categoriaLabel}</span>
+        <h3 class="card-title" data-id="${item.id}">${item.nombre}</h3>
+        <div class="card-price">$${item.precio.toFixed(2)}</div>
+        <button type="button" class="card-btn" data-id="${item.id}">Ver pieza</button>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+
+  grid.querySelectorAll("[data-id]").forEach(el => {
+    el.addEventListener("click", () => abrirProducto(el.dataset.id));
+  });
+}
+
+document.querySelectorAll(".pill").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    renderCatalogo(btn.dataset.filter);
+  });
+});
+
+/* ==========================================================================
+   3. PORTAL DEL ARTÍCULO CON ROTACIÓN ENTERA DE IMÁGENES
+   ========================================================================== */
+function abrirProducto(id) {
+  const item = CATALOGO.find(p => p.id === id);
+  if (!item) return;
+
+  detenerRotacionAutomatica();
+  productoActual = item;
+  imagenActualIndex = 0;
+
+  document.getElementById("detail-category").textContent = item.categoriaLabel;
+  document.getElementById("detail-title").textContent = item.nombre;
+  document.getElementById("detail-price").textContent = `$${item.precio.toFixed(2)} USD`;
+  document.getElementById("detail-description").textContent = item.descripcion;
+  document.getElementById("selection-feedback").textContent = "";
+
+  const specsList = document.getElementById("detail-specs");
+  specsList.innerHTML = item.detalles.map(d => `<li>• ${d}</li>`).join("");
+
+  const thumbsWrap = document.getElementById("detail-thumbs");
+  thumbsWrap.innerHTML = item.imagenes.map((src, idx) => `
+    <div class="thumb-item ${idx === 0 ? "active" : ""}" data-idx="${idx}">
+      <img src="${src}" alt="Ángulo ${idx + 1}" />
+    </div>
+  `).join("");
+
+  thumbsWrap.querySelectorAll(".thumb-item").forEach(thumb => {
+    thumb.addEventListener("click", () => {
+      imagenActualIndex = Number(thumb.dataset.idx);
+      actualizarVisorRotacion();
+    });
+  });
+
+  actualizarVisorRotacion();
+  cambiarVista("view-product");
+}
+
+function actualizarVisorRotacion() {
+  if (!productoActual) return;
+  const total = productoActual.imagenes.length;
+  const imgEl = document.getElementById("detail-main-img");
+  imgEl.src = productoActual.imagenes[imagenActualIndex];
+  document.getElementById("rotator-counter").textContent = `${imagenActualIndex + 1} / ${total}`;
+
+  document.querySelectorAll(".thumb-item").forEach((t, idx) => {
+    t.classList.toggle("active", idx === imagenActualIndex);
+  });
+}
+
+function siguienteImagen() {
+  if (!productoActual) return;
+  imagenActualIndex = (imagenActualIndex + 1) % productoActual.imagenes.length;
+  actualizarVisorRotacion();
+}
+
+function anteriorImagen() {
+  if (!productoActual) return;
+  const total = productoActual.imagenes.length;
+  imagenActualIndex = (imagenActualIndex - 1 + total) % total;
+  actualizarVisorRotacion();
+}
+
+document.getElementById("btn-next-img").addEventListener("click", siguienteImagen);
+document.getElementById("btn-prev-img").addEventListener("click", anteriorImagen);
+
+// Soporte táctil para deslizar con el dedo en celular
+let touchStartX = 0;
+const stage = document.getElementById("rotator-stage");
+stage.addEventListener("touchstart", e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+stage.addEventListener("touchend", e => {
+  const diff = e.changedTouches[0].screenX - touchStartX;
+  if (Math.abs(diff) > 35) diff < 0 ? siguienteImagen() : anteriorImagen();
+}, { passive: true });
+
+// Botón de giro continuo 360° de todas las fotos cargadas
+document.getElementById("btn-toggle-spin").addEventListener("click", function () {
+  if (rotacionInterval) {
+    detenerRotacionAutomatica();
+  } else {
+    this.classList.add("spinning");
+    this.textContent = "❚❚ Pausar rotación";
+    rotacionInterval = setInterval(siguienteImagen, 1100);
+  }
+});
+
+function detenerRotacionAutomatica() {
+  if (rotacionInterval) {
+    clearInterval(rotacionInterval);
+    rotacionInterval = null;
+  }
+  const btn = document.getElementById("btn-toggle-spin");
+  if (btn) {
+    btn.classList.remove("spinning");
+    btn.textContent = "↻ Rotación continua";
+  }
+}
+
+/* ==========================================================================
+   4. CARRITO PERSISTENTE (Mantiene la selección mientras sigues buscando)
+   ========================================================================== */
+function guardarCarrito() {
+  localStorage.setItem("seleccion_boutique_cart", JSON.stringify(carrito));
+  actualizarUICarrito();
+}
+
+function agregarAlCarrito(item) {
+  carrito.push({
+    uid: Date.now() + Math.random(),
+    id: item.id,
+    nombre: item.nombre,
+    categoriaLabel: item.categoriaLabel,
+    precio: item.precio,
+    imagen: item.imagenes[0]
+  });
+  guardarCarrito();
+}
+
+function eliminarDelCarrito(uid) {
+  carrito = carrito.filter(item => item.uid !== uid);
+  guardarCarrito();
+}
+
+function actualizarUICarrito() {
+  document.getElementById("cart-count").textContent = carrito.length;
+  const container = document.getElementById("cart-items-container");
+
+  if (carrito.length === 0) {
+    container.innerHTML = `<p style="color: var(--text-muted); font-size: 0.9rem;">Aún no has agregado piezas a tu selección.</p>`;
+    document.getElementById("cart-subtotal").textContent = "$0.00";
+    return;
+  }
+
+  container.innerHTML = carrito.map(item => `
+    <div class="cart-item">
+      <img src="${item.imagen}" alt="${item.nombre}" />
+      <div class="cart-item-info">
+        <h4>${item.nombre}</h4>
+        <span>$${item.precio.toFixed(2)}</span>
+      </div>
+      <button type="button" class="remove-item-btn" data-uid="${item.uid}">Quitar</button>
+    </div>
+  `).join("");
+
+  container.querySelectorAll(".remove-item-btn").forEach(btn => {
+    btn.addEventListener("click", () => eliminarDelCarrito(Number(btn.dataset.uid)));
+  });
+
+  const total = carrito.reduce((acc, el) => acc + el.precio, 0);
+  document.getElementById("cart-subtotal").textContent = `$${total.toFixed(2)}`;
+}
+
+document.getElementById("btn-add-to-cart").addEventListener("click", () => {
+  if (!productoActual) return;
+  agregarAlCarrito(productoActual);
+  document.getElementById("selection-feedback").textContent = "✓ Guardado en tu selección. Puedes seguir viendo otras piezas.";
+});
+
+// Abrir / cerrar panel del carrito
+const cartDrawer = document.getElementById("cart-drawer");
+document.getElementById("btn-open-cart").addEventListener("click", () => cartDrawer.classList.add("open"));
+document.getElementById("btn-close-cart").addEventListener("click", () => cartDrawer.classList.remove("open"));
+document.getElementById("cart-backdrop").addEventListener("click", () => cartDrawer.classList.remove("open"));
+
+/* ==========================================================================
+   5. PORTAL DE PAGOS (2 CUOTAS QUINCENALES 15 Y ÚLTIMO + CALCULADORA + FACTURA)
+   ========================================================================== */
+function calcularFechasQuincenales(fechaBase = new Date()) {
+  const meses = [
+    "enero", "febrero", "marzo", "abril", "mayo", "junio",
+    "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"
+  ];
+
+  const dia = fechaBase.getDate();
+  const mes = fechaBase.getMonth();
+  const anio = fechaBase.getFullYear();
+  const ultimoDiaMesActual = new Date(anio, mes + 1, 0).getDate();
+
+  let fechaCuota1 = "";
+  let fechaCuota2 = "";
+
+  if (dia <= 15) {
+    // 1ra cuota el 15 del mes actual, 2da cuota el último día del mes actual
+    fechaCuota1 = `15 de ${meses[mes]}`;
+    fechaCuota2 = `${ultimoDiaMesActual} de ${meses[mes]}`;
+  } else {
+    // Ej: hoy es 20 de noviembre -> 1ra cuota 30 de noviembre, 2da cuota 15 de diciembre
+    const mesSiguiente = (mes + 1) % 12;
+    fechaCuota1 = `${ultimoDiaMesActual} de ${meses[mes]}`;
+    fechaCuota2 = `15 de ${meses[mesSiguiente]}`;
+  }
+
+  return { fechaCuota1, fechaCuota2 };
+}
+
+function abrirPortalPago(listaArticulos) {
+  detenerRotacionAutomatica();
+  itemsParaPago = listaArticulos;
+
+  const listEl = document.getElementById("payment-items-list");
+  listEl.innerHTML = itemsParaPago.map(item => `
+    <div class="payment-item-row">
+      <span>${item.nombre}</span>
+      <strong>$${item.precio.toFixed(2)}</strong>
+    </div>
+  `).join("");
+
+  const totalUsd = itemsParaPago.reduce((sum, item) => sum + item.precio, 0);
+  const cuotaUsd = totalUsd / 2;
+  const { fechaCuota1, fechaCuota2 } = calcularFechasQuincenales(new Date());
+
+  document.getElementById("payment-total-usd").textContent = `$${totalUsd.toFixed(2)}`;
+  document.getElementById("quota-1-date").textContent = fechaCuota1;
+  document.getElementById("quota-1-amount").textContent = `$${cuotaUsd.toFixed(2)}`;
+  document.getElementById("quota-2-date").textContent = fechaCuota2;
+  document.getElementById("quota-2-amount").textContent = `$${cuotaUsd.toFixed(2)}`;
+
+  // Cargar por defecto la Cuota 1 en la mini calculadora
+  document.getElementById("calc-usd-input").value = cuotaUsd.toFixed(2);
+  seleccionarPreset("preset-quota1");
+  recalcularBolivares();
+
+  cambiarVista("view-payment");
+}
+
+// Desde la vista del artículo: si ya hay cosas en el carrito, incluye este artículo si no estaba, o calcula solo este
+document.getElementById("btn-go-payment-from-product").addEventListener("click", () => {
+  if (!productoActual) return;
+  if (carrito.length > 0) {
+    const yaEsta = carrito.some(c => c.id === productoActual.id);
+    if (!yaEsta) agregarAlCarrito(productoActual);
+    abrirPortalPago([...carrito]);
+  } else {
+    abrirPortalPago([{
+      id: productoActual.id,
+      nombre: productoActual.nombre,
+      precio: productoActual.precio
+    }]);
+  }
+});
+
+// Desde el carrito: calcula cuotas sobre el total acumulado
+document.getElementById("btn-cart-to-payment").addEventListener("click", () => {
+  if (carrito.length === 0) return;
+  cartDrawer.classList.remove("open");
+  abrirPortalPago([...carrito]);
+});
+
+// Consulta automática de la tasa diaria del dólar (BCV / referencia actualizada)
+async function obtenerTasaDiaria() {
+  const statusEl = document.getElementById("rate-status");
+  const rateInput = document.getElementById("daily-rate-input");
+  statusEl.textContent = "Actualizando...";
+
+  try {
+    const resp = await fetch("https://ve.dolarapi.com/v1/dolares/oficial");
+    if (!resp.ok) throw new Error("Error de red");
+    const data = await resp.json();
+    if (data && data.promedio) {
+      tasaActualBs = Number(data.promedio);
+      rateInput.value = tasaActualBs.toFixed(2);
+      statusEl.textContent = "Tasa al día ✓";
+      recalcularBolivares();
+      return;
+    }
+  } catch (e) {
+    // Si falla, usa la tasa de respaldo editable
+  }
+
+  rateInput.value = tasaActualBs.toFixed(2);
+  statusEl.textContent = "Tasa referencial";
+  recalcularBolivares();
+}
+
+function recalcularBolivares() {
+  const tasa = parseFloat(document.getElementById("daily-rate-input").value) || 0;
+  const usd = parseFloat(document.getElementById("calc-usd-input").value) || 0;
+  const bs = usd * tasa;
+
+  document.getElementById("calc-bs-result").textContent =
+    `Bs. ${bs.toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+}
+
+function seleccionarPreset(idActivo) {
+  document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById(idActivo).classList.add("active");
+}
+
+document.getElementById("preset-quota1").addEventListener("click", () => {
+  const totalUsd = itemsParaPago.reduce((sum, item) => sum + item.precio, 0);
+  document.getElementById("calc-usd-input").value = (totalUsd / 2).toFixed(2);
+  seleccionarPreset("preset-quota1");
+  recalcularBolivares();
+});
+
+document.getElementById("preset-total").addEventListener("click", () => {
+  const totalUsd = itemsParaPago.reduce((sum, item) => sum + item.precio, 0);
+  document.getElementById("calc-usd-input").value = totalUsd.toFixed(2);
+  seleccionarPreset("preset-total");
+  recalcularBolivares();
+});
+
+document.getElementById("preset-custom").addEventListener("click", () => {
+  seleccionarPreset("preset-custom");
+  const input = document.getElementById("calc-usd-input");
+  input.value = "";
+  input.focus();
+  recalcularBolivares();
+});
+
+document.getElementById("calc-usd-input").addEventListener("input", recalcularBolivares);
+document.getElementById("daily-rate-input").addEventListener("input", recalcularBolivares);
+document.getElementById("btn-refresh-rate").addEventListener("click", obtenerTasaDiaria);
+
+/* ==========================================================================
+   6. AUTOMATIZACIÓN DE FACTURA DIRECTA A WHATSAPP
+   ========================================================================== */
+document.getElementById("btn-send-invoice").addEventListener("click", () => {
+  if (itemsParaPago.length === 0) return;
+
+  const totalUsd = itemsParaPago.reduce((sum, item) => sum + item.precio, 0);
+  const cuotaUsd = totalUsd / 2;
+  const { fechaCuota1, fechaCuota2 } = calcularFechasQuincenales(new Date());
+  const tasa = parseFloat(document.getElementById("daily-rate-input").value) || tasaActualBs;
+  const cuota1Bs = (cuotaUsd * tasa).toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const totalBs = (totalUsd * tasa).toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  const tituloFactura = CONFIG.nombreTienda.trim() !== ""
+    ? `✨ *FACTURA / PEDIDO — ${CONFIG.nombreTienda.toUpperCase()}* ✨`
+    : `✨ *RESUMEN DE PEDIDO / FACTURA* ✨`;
+
+  const lineasArticulos = itemsParaPago
+    .map(item => `• ${item.nombre} — $${item.precio.toFixed(2)}`)
+    .join("\n");
+
+  const mensaje = [
+    tituloFactura,
+    "",
+    "🛍️ *Artículos seleccionados:*",
+    lineasArticulos,
+    "",
+    `💵 *Total en dólares:* $${totalUsd.toFixed(2)}`,
+    "",
+    "📅 *Modalidad de pago (2 cuotas quincenales):*",
+    `• *Cuota 1 (50% — ${fechaCuota1}):* $${cuotaUsd.toFixed(2)}`,
+    `• *Cuota 2 (50% — ${fechaCuota2}):* $${cuotaUsd.toFixed(2)}`,
+    "",
+    `🧮 *Referencia del día (Tasa Bs. ${tasa.toFixed(2)}):*`,
+    `• Cuota 1 aprox.: Bs. ${cuota1Bs}`,
+    `• Total aprox.: Bs. ${totalBs}`,
+    "",
+    "¿Me confirmas disponibilidad para apartar mi selección?"
+  ].join("\n");
+
+  const urlWhatsapp = `https://wa.me/${CONFIG.whatsappNumero}?text=${encodeURIComponent(mensaje)}`;
+  window.open(urlWhatsapp, "_blank");
+});
+
+/* ==========================================================================
+   NAVEGACIÓN ENTRE PORTALES
+   ========================================================================== */
+function cambiarVista(idVista) {
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  document.getElementById(idVista).classList.add("active");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.getElementById("btn-go-catalog").addEventListener("click", () => {
+  detenerRotacionAutomatica();
+  cambiarVista("view-catalog");
+});
+
+document.getElementById("btn-back-to-catalog").addEventListener("click", () => {
+  detenerRotacionAutomatica();
+  cambiarVista("view-catalog");
+});
+
+document.getElementById("btn-back-from-payment").addEventListener("click", () => {
+  if (productoActual) {
+    cambiarVista("view-product");
+  } else {
+    cambiarVista("view-catalog");
+  }
+});
