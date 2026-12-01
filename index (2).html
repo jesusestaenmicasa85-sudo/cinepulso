@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IDA 3.0 — Imperio Digital Academy | Bio Oficial</title>
+
+  <!-- Google Fonts: Cinzel (uppercase luxury serif), Great Vibes (script calligraphy), Montserrat (clean body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Config matching IDA 3.0 dark-luxury palette & typography -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#000000',
+            charcoal: '#090909',
+            surface: '#0e0e0e',
+            gold: {
+              light: '#f3d77c',
+              DEFAULT: '#d4af37',
+              rich: '#c99a2e',
+              dark: '#8f6b18'
+            }
+          },
+          fontFamily: {
+            serifDisplay: ['"Cinzel"', 'Georgia', 'serif'],
+            script: ['"Great Vibes"', 'cursive'],
+            sans: ['"Montserrat"', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base dark-luxury colorimetry */
+    html,
+    body {
+      background-color: #000000;
+      color: #ffffff;
+      font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25);
+    }
+
+    /* Subtle gold gradient text effect */
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #f6e08e 0%, #d4af37 48%, #b6871f 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Gold X marker styling */
+    .gold-x {
+      color: #d4af37;
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      text-shadow: 0 0 18px rgba(212, 175, 55, 0.28);
+      line-height: 1;
+      user-select: none;
+    }
+
+    /* Luxury gold-bordered cards */
+    .luxury-card {
+      background: linear-gradient(180deg, rgba(16, 16, 16, 0.96) 0%, rgba(7, 7, 7, 0.98) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .luxury-card:hover {
+      border-color: rgba(212, 175, 55, 0.55);
+      box-shadow: 0 10px 30px -10px rgba(212, 175, 55, 0.18);
+    }
+
+    /* Gold CTA button */
+    .btn-gold {
+      background: linear-gradient(135deg, #e5c158 0%, #d4af37 52%, #b88920 100%);
+      color: #000000;
+      box-shadow: 0 6px 24px rgba(212, 175, 55, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 28px rgba(212, 175, 55, 0.42);
+      filter: brightness(1.05);
+    }
+
+    .btn-gold:active {
+      transform: translateY(0);
+    }
+
+    /* Smooth accordion transition using CSS grid rows */
+    .faq-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .faq-item[data-open="true"] .faq-panel {
+      grid-template-rows: 1fr;
+    }
+
+    .faq-panel-inner {
+      overflow: hidden;
+    }
+
+    .faq-chevron {
+      transition: transform 0.25s ease;
+    }
+
+    .faq-item[data-open="true"] .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Scroll reveal animations */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #000000;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(212, 175, 55, 0.35);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-white antialiased selection:bg-gold selection:text-black">
+
+  <!-- Main Vertical Bio Wrapper (Mobile-First, centered column) -->
+  <main class="w-full max-w-md mx-auto px-4 sm:px-5 pt-5 pb-14 space-y-12">
+
+    <!-- =====================================================================
+         1. TOP BIO HEADER
+         ===================================================================== -->
+    <header class="rounded-3xl border border-gold/30 bg-[#070707] p-5 sm:p-6 text-center shadow-[0_0_40px_rgba(212,175,55,0.08)]">
+      <div class="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-3.5 py-1 text-[11px] font-semibold tracking-[0.18em] text-gold-light uppercase mb-3">
+        <span class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse"></span>
+        IDA 3.0 · BIO OFICIAL
+      </div>
+
+      <h1 class="font-serifDisplay font-extrabold text-xl sm:text-2xl tracking-wide text-white leading-snug">
+        IDA 3.0 — <span class="text-gold-gradient">Imperio Digital Academy</span>
+      </h1>
+
+      <p class="mt-2.5 text-xs sm:text-sm text-neutral-300 font-normal tracking-wide leading-relaxed">
+        Negocio empaquetado · Sistema de afiliados · <span class="text-gold-light font-semibold">90% de ganancias</span>
+      </p>
+
+      <div class="mt-5 flex flex-col gap-2.5">
+        <a
+          href="#listo-para-entrar"
+          class="btn-gold w-full rounded-2xl py-3.5 px-5 font-sans font-bold text-xs sm:text-sm tracking-wider uppercase inline-flex items-center justify-center gap-2"
+        >
+          <span>Acceder a IDA 3.0</span>
+          <span aria-hidden="true">→</span>
+        </a>
+
+        <div class="grid grid-cols-3 gap-2 pt-1 text-[10px] sm:text-[11px] text-neutral-400">
+          <a href="#que-es" class="rounded-xl border border-white/10 hover:border-gold/40 py-2 px-2 transition">¿Qué es?</a>
+          <a href="#modulos-52" class="rounded-xl border border-white/10 hover:border-gold/40 py-2 px-2 transition">52 Módulos</a>
+          <a href="#preguntas-frecuentes" class="rounded-xl border border-white/10 hover:border-gold/40 py-2 px-2 transition">Preguntas</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- =====================================================================
+         2. QUE ES Imperio Digital Academy?
+         ===================================================================== -->
+    <section id="que-es" class="reveal-section text-center space-y-3">
+      <div class="space-y-0.5">
+        <h2 class="font-serifDisplay font-black text-2xl sm:text-3xl tracking-wider uppercase text-white">
+          QUE ES
+        </h2>
+        <p class="font-script text-4xl sm:text-[42px] text-gold-gradient leading-none px-2">
+          Imperio Digital Academy?
+        </p>
+      </div>
+
+      <div class="luxury-card rounded-2xl p-5 text-left sm:text-center space-y-3">
+        <p class="text-xs sm:text-[13.5px] leading-relaxed text-neutral-200">
+          <strong class="text-white font-bold">IDA 3.0 - IMPERIO DIGITAL ACADEMY</strong> es una comunidad de negocios con <strong class="text-gold-light font-semibold">Sistema de afiliados</strong> sobre todo el contenido y la academia en su totalidad, permitiéndote venderla al precio que elijas y quedarte con el <strong class="text-gold-light font-bold">90% de las ganancias</strong>.
+        </p>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. POR QUE IDA 3.0? (5 Gold "X" markers)
+         ===================================================================== -->
+    <section id="por-que-ida" class="reveal-section space-y-5">
+      <div class="text-center">
+        <h2 class="font-serifDisplay font-black text-xl sm:text-2xl tracking-wider uppercase text-white flex items-center justify-center flex-wrap gap-x-2.5 gap-y-1">
+          <span>POR QUE</span>
+          <span class="text-gold-gradient text-2xl sm:text-3xl font-black">IDA<sup class="text-xs ml-0.5">3.0</sup></span>
+          <span class="text-gold font-extrabold">?</span>
+        </h2>
+      </div>
+
+      <ul class="space-y-4">
+        <!-- Benefit 1 -->
+        <li class="luxury-card rounded-2xl p-4 flex items-start gap-3.5">
+          <span class="gold-x text-2xl sm:text-3xl mt-0.5 shrink-0" aria-hidden="true">✕</span>
+          <div class="space-y-1">
+            <h3 class="font-bold text-xs sm:text-sm text-white leading-snug">
+              Más de 80 cursos de negocios + 25.000 creadores PLR
+            </h3>
+            <p class="text-[11.5px] sm:text-xs text-neutral-300 leading-relaxed">
+              Cursos de negocios DFY en múltiples nichos, tales como marketing, mentalidad, redes sociales.
+            </p>
+          </div>
+        </li>
+
+        <!-- Benefit 2 -->
+        <li class="luxury-card rounded-2xl p-4 flex items-start gap-3.5">
+          <span class="gold-x text-2xl sm:text-3xl mt-0.5 shrink-0" aria-hidden="true">✕</span>
+          <div class="space-y-1">
+            <h3 class="font-bold text-xs sm:text-sm text-white leading-snug">
+              Sin conocimientos previos ni creación de contenido
+            </h3>
+            <p class="text-[11.5px] sm:text-xs text-neutral-300 leading-relaxed">
+              Solo copia el sistema ya diseñado y enfócate en llevar visitas y vender desde el primer momento.
+            </p>
+          </div>
+        </li>
+
+        <!-- Benefit 3 -->
+        <li class="luxury-card rounded-2xl p-4 flex items-start gap-3.5">
+          <span class="gold-x text-2xl sm:text-3xl mt-0.5 shrink-0" aria-hidden="true">✕</span>
+          <div class="space-y-1">
+            <h3 class="font-bold text-xs sm:text-sm text-white leading-snug">
+              Aprende estrategias de ventas y marketing
+            </h3>
+            <p class="text-[11.5px] sm:text-xs text-neutral-300 leading-relaxed">
+              Dentro de Imperio Digital Academy tendrás acceso a entrenamientos y talleres reales para aplicar en tu negocio o mejorar tus estrategias de ventas y marketing.
+            </p>
+          </div>
+        </li>
+
+        <!-- Benefit 4 -->
+        <li class="luxury-card rounded-2xl p-4 flex items-start gap-3.5">
+          <span class="gold-x text-2xl sm:text-3xl mt-0.5 shrink-0" aria-hidden="true">✕</span>
+          <div class="space-y-1">
+            <h3 class="font-bold text-xs sm:text-sm text-white leading-snug">
+              Comunidad exclusiva en Discord
+            </h3>
+            <p class="text-[11.5px] sm:text-xs text-neutral-300 leading-relaxed">
+              Accede a un espacio privado en Discord donde encontrar recursos, apoyo, networking y materiales exclusivos para potenciar tu negocio digital.
+            </p>
+          </div>
+        </li>
+
+        <!-- Benefit 5 -->
+        <li class="luxury-card rounded-2xl p-4 flex items-start gap-3.5">
+          <span class="gold-x text-2xl sm:text-3xl mt-0.5 shrink-0" aria-hidden="true">✕</span>
+          <div class="space-y-1">
+            <h3 class="font-bold text-xs sm:text-sm uppercase tracking-wide text-gold-light leading-snug">
+              PAGOS EN PILOTO AUTOMÁTICO
+            </h3>
+            <p class="text-[11.5px] sm:text-xs text-neutral-300 leading-relaxed">
+              Haz que tus clientes compren tus productos digitales y se les envíe automáticamente su acceso mientras tú te quedas con el <strong class="text-white font-semibold">90% de las ganancias</strong>.
+            </p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- =====================================================================
+         4. IDA NO ES OTRO "CURSO" ES UN NEGOCIO EMPAQUETADO — 52 Modules
+         ===================================================================== -->
+    <section id="modulos-52" class="reveal-section space-y-5">
+      <div class="text-center space-y-1">
+        <p class="font-serifDisplay font-extrabold text-sm sm:text-base tracking-wide text-gold-light">
+          IDA
+        </p>
+        <h2 class="font-serifDisplay font-black text-lg sm:text-xl uppercase tracking-wide text-white leading-snug">
+          NO ES OTRO “CURSO”
+        </h2>
+        <p class="font-serifDisplay font-bold text-xs sm:text-sm uppercase tracking-[0.14em] text-neutral-200">
+          ES UN NEGOCIO EMPAQUETADO
+        </p>
+
+        <div class="pt-2 flex items-baseline justify-center gap-2">
+          <span class="font-serifDisplay font-black text-4xl sm:text-5xl text-white">52</span>
+          <span class="font-script text-4xl sm:text-5xl text-gold-gradient">Modules</span>
+        </div>
+      </div>
+
+      <!-- Interactive Search & Category Filter Bar -->
+      <div class="luxury-card rounded-2xl p-3.5 space-y-3">
+        <div class="relative">
+          <input
+            id="module-search"
+            type="search"
+            placeholder="Buscar módulo (ej. afiliados, IA, mentalidad, embudo)..."
+            aria-label="Buscar módulo de IDA 3.0"
+            class="w-full rounded-xl bg-black border border-white/15 focus:border-gold focus:outline-none px-3.5 py-2.5 text-xs text-white placeholder:text-neutral-500 transition"
+          />
+          <button
+            id="clear-search-btn"
+            type="button"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] uppercase tracking-wider text-gold-light hover:text-white px-2 py-1"
+          >
+            Limpiar
+          </button>
+        </div>
+
+        <div id="module-filters" class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
+          <button
+            type="button"
+            data-filter="all"
+            class="filter-pill shrink-0 rounded-full px-3 py-1.5 text-[11px] font-semibold bg-gold text-black transition"
+          >
+            Todos (52)
+          </button>
+          <button
+            type="button"
+            data-filter="afiliados"
+            class="filter-pill shrink-0 rounded-full px-3 py-1.5 text-[11px] font-medium border border-white/15 text-neutral-300 hover:border-gold/50 transition"
+          >
+            Afiliados & Ventas
+          </button>
+          <button
+            type="button"
+            data-filter="plr"
+            class="filter-pill shrink-0 rounded-full px-3 py-1.5 text-[11px] font-medium border border-white/15 text-neutral-300 hover:border-gold/50 transition"
+          >
+            Cursos & PLR
+          </button>
+          <button
+            type="button"
+            data-filter="ia-redes"
+            class="filter-pill shrink-0 rounded-full px-3 py-1.5 text-[11px] font-medium border border-white/15 text-neutral-300 hover:border-gold/50 transition"
+          >
+            Redes & IA
+          </button>
+          <button
+            type="button"
+            data-filter="mentalidad"
+            class="filter-pill shrink-0 rounded-full px-3 py-1.5 text-[11px] font-medium border border-white/15 text-neutral-300 hover:border-gold/50 transition"
+          >
+            Mentalidad & Escala
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between text-[11px] text-neutral-400 px-0.5">
+          <span id="module-count-label">Mostrando módulos</span>
+          <span>Toca un módulo para ver detalles</span>
+        </div>
+      </div>
+
+      <!-- 52-Module Interactive Grid -->
+      <div id="modules-grid" class="grid grid-cols-2 gap-2.5"></div>
+
+      <!-- Expand / Collapse All 52 Modules Toggle -->
+      <div class="text-center pt-1">
+        <button
+          id="toggle-modules-btn"
+          type="button"
+          class="w-full rounded-2xl border border-gold/45 bg-[#0a0a0a] hover:bg-gold/10 py-3 px-4 text-xs font-semibold tracking-wider uppercase text-gold-light transition"
+        >
+          Ver los 52 módulos completos
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. ESTO ES para ti si
+         ===================================================================== -->
+    <section id="esto-es-para-ti" class="reveal-section space-y-4">
+      <div class="text-center">
+        <h2 class="font-serifDisplay font-black text-2xl sm:text-3xl uppercase tracking-wider text-white leading-none">
+          ESTO ES
+        </h2>
+        <p class="font-script text-4xl sm:text-[42px] text-gold-gradient leading-none mt-0.5">
+          para ti si
+        </p>
+      </div>
+
+      <ol class="luxury-card rounded-2xl p-5 space-y-3.5 text-xs sm:text-[13.5px] text-neutral-200 leading-relaxed">
+        <li class="flex items-start gap-3">
+          <span class="font-serifDisplay font-extrabold text-gold-light text-sm sm:text-base shrink-0">1.</span>
+          <span>Si buscas acceder a <strong class="text-white font-semibold">recursos de alto valor</strong> sin gastar una fortuna,</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="font-serifDisplay font-extrabold text-gold-light text-sm sm:text-base shrink-0">2.</span>
+          <span>Si estás listo para <strong class="text-white font-semibold">iniciar un negocio</strong> que trabaje para ti,</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="font-serifDisplay font-extrabold text-gold-light text-sm sm:text-base shrink-0">3.</span>
+          <span>Y si <strong class="text-gold-light font-semibold">quieres aprovechar</strong> una oportunidad de ingresos ilimitados...</span>
+        </li>
+      </ol>
+    </section>
+
+    <!-- =====================================================================
+         6. Listo para ENTRAR?
+         ===================================================================== -->
+    <section id="listo-para-entrar" class="reveal-section space-y-4">
+      <div class="text-center">
+        <p class="font-script text-4xl sm:text-[44px] text-gold-gradient leading-none">
+          Listo para
+        </p>
+        <h2 class="font-serifDisplay font-black text-2xl sm:text-3xl uppercase tracking-wider text-white leading-tight -mt-1">
+          ENTRAR?
+        </h2>
+      </div>
+
+      <div class="luxury-card rounded-3xl p-5 sm:p-6 text-center space-y-4 border-gold/35">
+        <p class="text-xs sm:text-[13.5px] text-neutral-200 leading-relaxed">
+          Una vez que te conviertas en miembro de <strong class="text-white font-bold">IDA 3.0 - Imperio Digital Academy</strong>, recibirás un <strong class="text-gold-light font-semibold">kit de negocio digital</strong> para comenzar el mismo día con el apoyo de nuestra comunidad y sistema listo para lanzar.
+        </p>
+
+        <div class="rounded-2xl bg-black/80 border border-gold/20 p-3.5 text-[11.5px] text-neutral-300 leading-relaxed">
+          Acceso inmediato tras la inscripción · Sistema de afiliados con <span class="text-gold-light font-semibold">90% de comisión</span> · Espacio privado en Discord.
+        </div>
+
+        <button
+          id="cta-join-btn"
+          type="button"
+          class="btn-gold w-full rounded-2xl py-3.5 px-5 font-sans font-extrabold text-xs sm:text-sm uppercase tracking-wider cursor-pointer"
+        >
+          Quiero entrar a IDA 3.0 ahora
+        </button>
+
+        <!-- Accessible inline feedback notice (no alert/confirm) -->
+        <div
+          id="cta-feedback"
+          role="status"
+          aria-live="polite"
+          class="hidden rounded-2xl border border-gold/40 bg-gold/10 p-3.5 text-xs text-gold-light leading-relaxed"
+        >
+          Listo para comenzar: configura aquí tu enlace directo de checkout o WhatsApp de bio para que tus prospectos entren al instante con tu kit digital.
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         7. Testimonios
+         ===================================================================== -->
+    <section id="testimonios" class="reveal-section space-y-4">
+      <div class="text-center">
+        <h2 class="font-script text-4xl sm:text-5xl text-gold-gradient leading-none">
+          Testimonios
+        </h2>
+        <p class="text-[11px] uppercase tracking-[0.16em] text-neutral-400 mt-1">
+          Resultados y experiencias en la comunidad
+        </p>
+      </div>
+
+      <div class="space-y-3">
+        <!-- Testimonial 1 (Chat bubble style) -->
+        <article class="luxury-card rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-full bg-gold/20 border border-gold/40 flex items-center justify-center text-xs font-bold text-gold-light">
+                CM
+              </span>
+              <div>
+                <div class="text-xs font-bold text-white">Camila M.</div>
+                <div class="text-[10px] text-neutral-400">Miembro IDA 3.0 · Chat verificado</div>
+              </div>
+            </div>
+            <span class="text-[10px] text-gold-light font-semibold">★★★★★</span>
+          </div>
+          <div class="rounded-2xl rounded-tl-sm bg-black/90 border border-white/10 p-3 text-xs text-neutral-200 leading-relaxed">
+            “Desde el primer día tuve todo organizado: cursos PLR, plantillas y el sistema de afiliados para empezar sin crear contenido desde cero.”
+          </div>
+        </article>
+
+        <!-- Testimonial 2 (Chat bubble style) -->
+        <article class="luxury-card rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-full bg-gold/20 border border-gold/40 flex items-center justify-center text-xs font-bold text-gold-light">
+                DR
+              </span>
+              <div>
+                <div class="text-xs font-bold text-white">Diego R.</div>
+                <div class="text-[10px] text-neutral-400">Afiliado activo · Comunidad Discord</div>
+              </div>
+            </div>
+            <span class="text-[10px] text-gold-light font-semibold">★★★★★</span>
+          </div>
+          <div class="rounded-2xl rounded-tl-sm bg-black/90 border border-white/10 p-3 text-xs text-neutral-200 leading-relaxed">
+            “Lo que más me gustó es tener un negocio empaquetado con entrenamientos reales de ventas y quedarme con el 90% de cada venta.”
+          </div>
+        </article>
+
+        <!-- Testimonial 3 (Review card style) -->
+        <article class="luxury-card rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-full bg-gold/20 border border-gold/40 flex items-center justify-center text-xs font-bold text-gold-light">
+                VL
+              </span>
+              <div>
+                <div class="text-xs font-bold text-white">Valeria L.</div>
+                <div class="text-[10px] text-neutral-400">Emprendedora digital · IDA 3.0</div>
+              </div>
+            </div>
+            <span class="text-[10px] text-gold-light font-semibold">★★★★★</span>
+          </div>
+          <div class="rounded-2xl rounded-tl-sm bg-black/90 border border-white/10 p-3 text-xs text-neutral-200 leading-relaxed">
+            “La biblioteca de recursos PLR y los módulos paso a paso me ahorraron meses de prueba y error. Súper recomendado para empezar.”
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         8. PREGUNTA frecuentes (PLACED LAST AT THE VERY BOTTOM)
+         ===================================================================== -->
+    <section id="preguntas-frecuentes" class="reveal-section space-y-4">
+      <div class="text-center">
+        <h2 class="font-serifDisplay font-black text-2xl sm:text-3xl uppercase tracking-wider text-white leading-none">
+          PREGUNTA
+        </h2>
+        <p class="font-script text-4xl sm:text-[42px] text-gold-gradient leading-none mt-0.5">
+          frecuentes
+        </p>
+      </div>
+
+      <div id="faq-accordion" class="space-y-2.5">
+        <!-- FAQ 1: Refunds -->
+        <div class="faq-item luxury-card rounded-2xl overflow-hidden" data-open="false">
+          <button
+            type="button"
+            class="faq-trigger w-full px-4 py-3.5 text-left flex items-center justify-between gap-3 cursor-pointer"
+            aria-expanded="false"
+          >
+            <span class="font-bold text-xs sm:text-sm text-white">
+              ¿Ofrecen reembolsos?
+            </span>
+            <svg class="faq-chevron w-4 h-4 text-gold shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </button>
+          <div class="faq-panel">
+            <div class="faq-panel-inner">
+              <p class="px-4 pb-4 pt-2.5 border-t border-white/10 text-xs sm:text-[13px] text-neutral-300 leading-relaxed">
+                No ofrecemos reembolsos, ya que <strong class="text-white font-semibold">IDA 3.0 - Imperio Digital Academy</strong> es una plataforma digital y el acceso a nuestros productos es <strong class="text-gold-light font-semibold">inmediato</strong> tras la compra. Te recomendamos revisar toda la información detenidamente antes de adquirirlo.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 2: Affiliate Marketing -->
+        <div class="faq-item luxury-card rounded-2xl overflow-hidden" data-open="false">
+          <button
+            type="button"
+            class="faq-trigger w-full px-4 py-3.5 text-left flex items-center justify-between gap-3 cursor-pointer"
+            aria-expanded="false"
+          >
+            <span class="font-bold text-xs sm:text-sm text-white">
+              ¿Qué es el Marketing de Afiliados?
+            </span>
+            <svg class="faq-chevron w-4 h-4 text-gold shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </button>
+          <div class="faq-panel">
+            <div class="faq-panel-inner">
+              <p class="px-4 pb-4 pt-2.5 border-t border-white/10 text-xs sm:text-[13px] text-neutral-300 leading-relaxed">
+                El marketing de afiliados es un modelo de negocio en el que <strong class="text-white font-semibold">promocionas productos</strong> de otras personas o empresas y ganas una comisión por cada venta, clic o acción que se realice a través de tu enlace de afiliado, permitiéndote ganar hasta el <strong class="text-gold-light font-semibold">90% de comisión</strong> en IDA 3.0.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 3: Immediate access & PLR -->
+        <div class="faq-item luxury-card rounded-2xl overflow-hidden" data-open="false">
+          <button
+            type="button"
+            class="faq-trigger w-full px-4 py-3.5 text-left flex items-center justify-between gap-3 cursor-pointer"
+            aria-expanded="false"
+          >
+            <span class="font-bold text-xs sm:text-sm text-white">
+              ¿Qué incluye el acceso a IDA 3.0?
+            </span>
+            <svg class="faq-chevron w-4 h-4 text-gold shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </button>
+          <div class="faq-panel">
+            <div class="faq-panel-inner">
+              <p class="px-4 pb-4 pt-2.5 border-t border-white/10 text-xs sm:text-[13px] text-neutral-300 leading-relaxed">
+                Incluye acceso a los <strong class="text-white font-semibold">52 módulos</strong>, más de <strong class="text-white font-semibold">80 cursos de negocios</strong>, más de <strong class="text-white font-semibold">25.000 creadores PLR</strong>, entrenamientos de ventas y marketing, comunidad en Discord y sistema de afiliados con 90% de ganancias.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle bottom footer note -->
+      <footer class="pt-5 text-center text-[11px] text-neutral-500 space-y-1">
+        <p class="font-serifDisplay tracking-widest text-neutral-400">IDA 3.0 — IMPERIO DIGITAL ACADEMY</p>
+        <p>Acceso digital inmediato · Página optimizada para bio móvil</p>
+      </footer>
+    </section>
+
+  </main>
+
+  <!-- Module Detail Modal / Drawer Card -->
+  <div
+    id="module-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-module-title"
+  >
+    <div class="luxury-card w-full max-w-sm rounded-3xl p-5 border-gold/50 space-y-4">
+      <div class="flex items-center justify-between">
+        <span id="modal-module-badge" class="rounded-full bg-gold/15 border border-gold/40 px-3 py-1 text-[10px] font-bold tracking-wider uppercase text-gold-light">
+          MÓDULO 01
+        </span>
+        <button
+          id="close-module-modal"
+          type="button"
+          class="rounded-full w-8 h-8 border border-white/15 text-neutral-300 hover:text-white hover:border-gold/50 flex items-center justify-center text-sm cursor-pointer"
+          aria-label="Cerrar detalle del módulo"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="space-y-1.5">
+        <h3 id="modal-module-title" class="font-serifDisplay font-bold text-base sm:text-lg text-white leading-snug"></h3>
+        <p id="modal-module-focus" class="text-[11px] uppercase tracking-wider text-gold-light font-semibold"></p>
+      </div>
+
+      <p id="modal-module-desc" class="text-xs text-neutral-300 leading-relaxed"></p>
+
+      <button
+        id="modal-done-btn"
+        type="button"
+        class="btn-gold w-full rounded-xl py-2.5 text-xs font-bold uppercase tracking-wider cursor-pointer"
+      >
+        Entendido
+      </button>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Generates all 52 modules for IDA 3.0 - Imperio Digital Academy
+     * with realistic titles, focus areas, categories, and descriptions.
+     */
+    function buildModulesData() {
+      const curated = {
+        1: { title: 'Bienvenida & Hoja de Ruta IDA 3.0', focus: 'Sistema & Afiliados', category: 'afiliados', desc: 'Configuración inicial de tu cuenta, cómo activar tu enlace de afiliado y estructura del negocio empaquetado.' },
+        2: { title: 'Fundamentos del Marketing de Afiliados', focus: 'Comisiones del 90%', category: 'afiliados', desc: 'Cómo funciona la promoción de productos digitales y la retención del 90% de ganancias en cada venta.' },
+        3: { title: 'Negocio Empaquetado Listo para Lanzar', focus: 'Sistema DFY', category: 'afiliados', desc: 'Cómo utilizar los recursos ya preparados sin perder semanas armando piezas desde cero.' },
+        4: { title: 'Biblioteca de +80 Cursos de Negocios', focus: 'Catálogo DFY', category: 'plr', desc: 'Exploración de cursos listos para aplicar o comercializar en nichos de alta demanda.' },
+        5: { title: 'Recursos PLR (+25.000 Creadores)', focus: 'Derechos PLR', category: 'plr', desc: 'Cómo adaptar, rebrandear y aprovechar materiales PLR para multiplicar tu oferta digital.' },
+        6: { title: 'Pagos en Piloto Automático', focus: 'Automatización', category: 'afiliados', desc: 'Entrega automatizada de accesos a clientes mientras tú te enfocas en el tráfico y las ventas.' },
+        7: { title: 'Estrategias de Ventas Directas', focus: 'Cierre & Conversión', category: 'afiliados', desc: 'Guiones, ángulos de oferta y principios prácticos para convertir prospectos en compradores.' },
+        8: { title: 'Psicología del Comprador Digital', focus: 'Persuasión Ética', category: 'mentalidad', desc: 'Qué impulsa a una persona a tomar acción y cómo comunicar valor real sin fricción.' },
+        9: { title: 'Crecimiento Orgánico en Redes Sociales', focus: 'Tráfico Orgánico', category: 'ia-redes', desc: 'Cómo atraer atención constante en plataformas sociales sin depender de grandes presupuestos.' },
+        10: { title: 'Creación Rápida con Inteligencia Artificial', focus: 'Productividad IA', category: 'ia-redes', desc: 'Prompts y flujos con IA para redactar ganchos, ideas de contenido y variaciones de campañas.' },
+        11: { title: 'Comunidad & Networking en Discord', focus: 'Soporte & Alianzas', category: 'mentalidad', desc: 'Cómo sacar provecho de los espacios privados en Discord, resolver dudas y conectar con otros miembros.' },
+        12: { title: 'Mentalidad de Ejecución & Constancia', focus: 'Enfoque Diario', category: 'mentalidad', desc: 'Hábitos operativos y estructura diaria para avanzar de forma constante en tu negocio digital.' }
+      };
+
+      const rotateCategories = ['afiliados', 'plr', 'ia-redes', 'mentalidad'];
+      const rotateTitles = [
+        ['Embudos de Captación & Seguimiento', 'Conversión'],
+        ['Nichos Rentables & Ofertas Irresistibles', 'Estrategia'],
+        ['Ganchos Visuales para Video Corto', 'Redes Sociales'],
+        ['Automatización de Respuestas & DM', 'Flujos'],
+        ['Paquetes Digitales & Bonos de Valor', 'Catálogo PLR'],
+        ['Métricas Clave para Escalar Ventas', 'Optimización'],
+        ['Marca Personal sin Exposición Excesiva', 'Posicionamiento'],
+        ['Superación de Creencias Limitantes', 'Mentalidad']
+      ];
+
+      const list = [];
+      for (let i = 1; i <= 52; i++) {
+        const numStr = String(i).padStart(2, '0');
+        if (curated[i]) {
+          list.push({
+            number: i,
+            code: `MÓDULO ${numStr}`,
+            ...curated[i]
+          });
+        } else {
+          const pair = rotateTitles[(i - 13) % rotateTitles.length];
+          const cat = rotateCategories[(i - 13) % rotateCategories.length];
+          list.push({
+            number: i,
+            code: `MÓDULO ${numStr}`,
+            title: `${pair[0]} (${numStr})`,
+            focus: pair[1],
+            category: cat,
+            desc: `Entrenamiento práctico del Módulo ${numStr} dentro de IDA 3.0 enfocado en ${pair[1].toLowerCase()} para acelerar la implementación de tu negocio digital.`
+          });
+        }
+      }
+      return list;
+    }
+
+    const ALL_MODULES = buildModulesData();
+
+    // UI State for modules section
+    const moduleState = {
+      search: '',
+      filter: 'all',
+      showAll: false
+    };
+
+    const gridEl = document.getElementById('modules-grid');
+    const countLabelEl = document.getElementById('module-count-label');
+    const toggleBtnEl = document.getElementById('toggle-modules-btn');
+    const searchInputEl = document.getElementById('module-search');
+    const clearSearchBtnEl = document.getElementById('clear-search-btn');
+    const filterButtons = document.querySelectorAll('.filter-pill');
+
+    function getFilteredModules() {
+      const q = moduleState.search.trim().toLowerCase();
+      return ALL_MODULES.filter((mod) => {
+        const matchesCategory = moduleState.filter === 'all' || mod.category === moduleState.filter;
+        const matchesQuery =
+          !q ||
+          mod.title.toLowerCase().includes(q) ||
+          mod.focus.toLowerCase().includes(q) ||
+          mod.code.toLowerCase().includes(q) ||
+          mod.desc.toLowerCase().includes(q);
+        return matchesCategory && matchesQuery;
+      });
+    }
+
+    function renderModules() {
+      const filtered = getFilteredModules();
+      const hasActiveSearchOrFilter = moduleState.search.trim() !== '' || moduleState.filter !== 'all';
+      const visibleList = hasActiveSearchOrFilter || moduleState.showAll ? filtered : filtered.slice(0, 8);
+
+      countLabelEl.textContent = `Mostrando ${visibleList.length} de ${filtered.length} módulos`;
+      clearSearchBtnEl.classList.toggle('hidden', moduleState.search.trim() === '');
+
+      if (hasActiveSearchOrFilter) {
+        toggleBtnEl.classList.add('hidden');
+      } else {
+        toggleBtnEl.classList.remove('hidden');
+        toggleBtnEl.textContent = moduleState.showAll
+          ? 'Mostrar vista compacta (8 módulos)'
+          : 'Ver los 52 módulos completos';
+      }
+
+      if (visibleList.length === 0) {
+        gridEl.innerHTML = `
+          <div class="col-span-2 luxury-card rounded-2xl p-5 text-center space-y-2">
+            <p class="text-xs font-semibold text-white">No se encontraron módulos con ese filtro</p>
+            <p class="text-[11px] text-neutral-400">Prueba buscando otra palabra clave o selecciona "Todos (52)".</p>
+          </div>
+        `;
+        return;
+      }
+
+      gridEl.innerHTML = visibleList
+        .map(
+          (mod) => `
+          <button
+            type="button"
+            data-module-number="${mod.number}"
+            class="module-card luxury-card rounded-2xl p-3 text-left flex flex-col justify-between gap-2 cursor-pointer group"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-1 mb-1.5">
+                <span class="text-[10px] font-bold tracking-wider uppercase text-gold-light">${mod.code}</span>
+                <span class="text-[10px] text-neutral-500 group-hover:text-gold transition">Ver →</span>
+              </div>
+              <h3 class="text-xs font-bold text-white leading-snug line-clamp-2">${mod.title}</h3>
+            </div>
+            <span class="inline-block w-fit rounded-md bg-white/5 border border-white/10 px-2 py-0.5 text-[10px] text-neutral-300">
+              ${mod.focus}
+            </span>
+          </button>
+        `
+        )
+        .join('');
+
+      // Attach click handlers to open module detail modal
+      gridEl.querySelectorAll('.module-card').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const num = Number(btn.getAttribute('data-module-number'));
+          const item = ALL_MODULES.find((m) => m.number === num);
+          if (item) openModuleModal(item);
+        });
+      });
+    }
+
+    // Modal handling
+    const modalEl = document.getElementById('module-modal');
+    const modalBadgeEl = document.getElementById('modal-module-badge');
+    const modalTitleEl = document.getElementById('modal-module-title');
+    const modalFocusEl = document.getElementById('modal-module-focus');
+    const modalDescEl = document.getElementById('modal-module-desc');
+
+    function openModuleModal(item) {
+      modalBadgeEl.textContent = item.code;
+      modalTitleEl.textContent = item.title;
+      modalFocusEl.textContent = `Enfoque: ${item.focus}`;
+      modalDescEl.textContent = item.desc;
+      modalEl.classList.remove('hidden');
+      modalEl.classList.add('flex');
+    }
+
+    function closeModuleModal() {
+      modalEl.classList.add('hidden');
+      modalEl.classList.remove('flex');
+    }
+
+    document.getElementById('close-module-modal').addEventListener('click', closeModuleModal);
+    document.getElementById('modal-done-btn').addEventListener('click', closeModuleModal);
+    modalEl.addEventListener('click', (e) => {
+      if (e.target === modalEl) closeModuleModal();
+    });
+
+    // Search & filter listeners
+    searchInputEl.addEventListener('input', (e) => {
+      moduleState.search = e.target.value;
+      renderModules();
+    });
+
+    clearSearchBtnEl.addEventListener('click', () => {
+      moduleState.search = '';
+      searchInputEl.value = '';
+      renderModules();
+    });
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        moduleState.filter = btn.getAttribute('data-filter');
+        filterButtons.forEach((b) => {
+          const active = b === btn;
+          b.className = active
+            ? 'filter-pill shrink-0 rounded-full px-3 py-1.5 text-[11px] font-semibold bg-gold text-black transition cursor-pointer'
+            : 'filter-pill shrink-0 rounded-full px-3 py-1.5 text-[11px] font-medium border border-white/15 text-neutral-300 hover:border-gold/50 transition cursor-pointer';
+        });
+        renderModules();
+      });
+    });
+
+    toggleBtnEl.addEventListener('click', () => {
+      moduleState.showAll = !moduleState.showAll;
+      renderModules();
+    });
+
+    // Collapsible / Accordion FAQ items (answers revealed on click)
+    document.querySelectorAll('#faq-accordion .faq-item').forEach((item) => {
+      const trigger = item.querySelector('.faq-trigger');
+      trigger.addEventListener('click', () => {
+        const isOpen = item.getAttribute('data-open') === 'true';
+        const nextState = !isOpen;
+        item.setAttribute('data-open', String(nextState));
+        trigger.setAttribute('aria-expanded', String(nextState));
+      });
+    });
+
+    // Join CTA feedback box
+    const joinBtn = document.getElementById('cta-join-btn');
+    const joinFeedback = document.getElementById('cta-feedback');
+    joinBtn.addEventListener('click', () => {
+      joinFeedback.classList.remove('hidden');
+    });
+
+    // IntersectionObserver for smooth section reveals
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08 }
+    );
+
+    document.querySelectorAll('.reveal-section').forEach((sec) => {
+      observer.observe(sec);
+    });
+
+    // Initial render
+    renderModules();
+  </script>
+</body>
+</html>
